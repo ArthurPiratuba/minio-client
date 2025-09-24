@@ -1,8 +1,9 @@
 import express from "express";
 import multer from "multer";
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import dotenv from "dotenv";
 
-require("dotenv").config();
+dotenv.config({quiet:true});
 const app = express();
 const upload = multer({ dest: "uploads/" });
 
@@ -42,4 +43,4 @@ const server = app.listen(3000, () => {
     console.log("API rodando em ", process.env.PORT || 3000);
 });
 
-module.exports = { app, server };
+export { app, server };
